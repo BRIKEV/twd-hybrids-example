@@ -1,22 +1,11 @@
 /**
  * Shared styles for the components. Each component renders in its own Shadow DOM,
  * so the styles are attached to every component template with `.css(sharedStyles)`.
+ * The colors are custom properties set in <twd-app>, inherited by every view.
  */
 export const sharedStyles = `
   :host {
-    --accent: #3b5bdb;
-    --accent-dark: #2f49b0;
-    --danger: #d6336c;
-    --text: #1f2330;
-    --text-dim: #5c6370;
-    --line: #e3e6ee;
-    --surface: #ffffff;
-    --bg: #f5f6fa;
-
     display: block;
-    color: var(--text);
-    font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-    line-height: 1.5;
   }
 
   * {
@@ -28,9 +17,16 @@ export const sharedStyles = `
     text-decoration: none;
   }
 
+  :focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+
   h1,
   h2,
   h3 {
+    color: #fff;
+    font-weight: 600;
     line-height: 1.2;
   }
 
@@ -42,19 +38,24 @@ export const sharedStyles = `
   }
 
   .home a {
-    color: var(--accent);
+    color: var(--teal);
     font-weight: 600;
   }
 
   .home-title {
     font-size: clamp(2.25rem, 6vw, 3.5rem);
-    margin: 0 0 1rem;
-    color: var(--accent);
+    margin: 0 0 1.5rem;
+    color: var(--teal);
   }
 
   .lead {
-    font-size: 1.25rem;
-    color: var(--text-dim);
+    margin: 0 0 1.5rem;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.15rem;
+    text-align: left;
+    background: var(--surface-soft);
+    border-left: 4px solid var(--blue);
+    border-radius: 0 6px 6px 0;
   }
 
   .todos-title {
@@ -72,7 +73,8 @@ export const sharedStyles = `
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: 8px;
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
     padding: 1.25rem 1.5rem;
   }
 
@@ -92,6 +94,7 @@ export const sharedStyles = `
     display: block;
     font-size: 0.875rem;
     font-weight: 600;
+    color: var(--text-dim);
     margin-bottom: 0.25rem;
   }
 
@@ -100,8 +103,8 @@ export const sharedStyles = `
     width: 100%;
     padding: 0.6rem 1rem;
     color: var(--text);
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    border: 1px solid #4a5c7c;
     border-radius: 6px;
     font: inherit;
     resize: vertical;
@@ -110,12 +113,12 @@ export const sharedStyles = `
   .field input:focus,
   .field textarea:focus {
     outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.2);
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(98, 189, 213, 0.25);
   }
 
   .button {
-    background: var(--accent);
+    background: var(--blue);
     color: #fff;
     border: 0;
     border-radius: 6px;
@@ -123,10 +126,11 @@ export const sharedStyles = `
     font-weight: 600;
     padding: 0.75rem 1.5rem;
     cursor: pointer;
+    transition: background 0.2s;
   }
 
   .button:hover {
-    background: var(--accent-dark);
+    background: #28638b;
   }
 
   .button-block {
@@ -135,14 +139,14 @@ export const sharedStyles = `
 
   .button-danger {
     background: transparent;
-    border: 1px solid var(--danger);
-    color: var(--danger);
+    border: 1px solid var(--pink);
+    color: var(--pink);
     font-size: 0.8rem;
     padding: 0.35rem 0.75rem;
   }
 
   .button-danger:hover {
-    background: rgba(214, 51, 108, 0.08);
+    background: rgba(255, 143, 171, 0.15);
   }
 
   .list {
@@ -167,7 +171,7 @@ export const sharedStyles = `
     margin: 0;
     flex: 1;
     font-size: 1.05rem;
-    color: var(--accent);
+    color: var(--teal);
   }
 
   .todo-description {

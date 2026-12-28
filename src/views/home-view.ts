@@ -20,7 +20,7 @@ const HomeView = define<HomeView>({
       <div class="home">
         <h1 class="home-title" data-testid="welcome-title">Welcome to TWD</h1>
         <p class="lead">
-          Test While Developing, in-browser testing for Vite apps, running inside a Hybrids app.
+          Test While Developing: in-browser testing for Vite apps, running inside a Hybrids app.
         </p>
         <p>
           Get started by reading the
