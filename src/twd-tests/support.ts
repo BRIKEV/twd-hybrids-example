@@ -11,15 +11,20 @@ import { twd, within } from "twd-js";
  *
  * screenDom does not look inside shadow roots, so tests scope Testing Library
  * queries to the shadow root of the view they are testing.
+ *
+ * A component inside the view has a shadow root of its own. Pass its tag too:
+ * viewScreen("todos-view", "todo-garden").
  */
-export async function viewScreen(tag: string) {
+export async function viewScreen(...tags: string[]) {
   const shadowRoot = await twd.waitFor(() => {
-    const app = document.querySelector("twd-app");
-    const view = app?.shadowRoot?.querySelector(tag);
-    if (!view?.shadowRoot) {
-      throw new Error(`<${tag}> is not rendered yet`);
+    let root = document.querySelector("twd-app")?.shadowRoot;
+    for (const tag of tags) {
+      root = root?.querySelector(tag)?.shadowRoot;
+      if (!root) {
+        throw new Error(`<${tag}> is not rendered yet`);
+      }
     }
-    return view.shadowRoot;
+    return root;
   });
   return within(shadowRoot as unknown as HTMLElement);
 }

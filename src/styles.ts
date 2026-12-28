@@ -188,4 +188,43 @@ export const sharedStyles = `
   .center {
     text-align: center;
   }
+
+  .error {
+    margin: 0 0 1.5rem;
+    color: var(--pink);
+    font-weight: 600;
+  }
+
+  .todo-done h3 {
+    color: var(--text-dim);
+    text-decoration: line-through;
+  }
+
+  .todo-check {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    border: 2px solid var(--teal);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--surface);
+    font-size: 0.9rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .todo-check:hover {
+    box-shadow: 0 0 0 4px rgba(98, 189, 213, 0.25);
+  }
+
+  .todo-check[aria-checked='true'] {
+    background: var(--teal);
+  }
+
+  .todo-check[aria-checked='true']::before {
+    content: '✓';
+  }
 `

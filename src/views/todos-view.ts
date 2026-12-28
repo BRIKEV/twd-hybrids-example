@@ -1,4 +1,5 @@
 import { define, html, router, store } from 'hybrids'
+import '../components/todo-garden'
 import Todo from '../models/todo'
 import { sharedStyles } from '../styles'
 
@@ -7,6 +8,7 @@ interface TodosView extends HTMLElement {
   todoTitle: string
   description: string
   date: string
+  error: string
 }
 
 function setField(field: 'todoTitle' | 'description' | 'date') {
@@ -35,6 +37,18 @@ async function createTodo(host: TodosView, event: Event) {
   }
 }
 
+async function toggleTodo(host: TodosView, event: Event) {
+  const id = (event.currentTarget as HTMLElement).dataset.id
+  const todo = store.get(Todo, id)
+  host.error = ''
+  try {
+    await store.set(todo, { done: !todo.done })
+  } catch (error) {
+    console.error('Failed to update todo:', error)
+    host.error = `Could not update "${todo.title}". Try again.`
+  }
+}
+
 async function deleteTodo(host: TodosView, event: Event) {
   const id = (event.currentTarget as HTMLElement).dataset.id
   try {
@@ -53,10 +67,20 @@ const TodosView = define<TodosView>({
   todoTitle: '',
   description: '',
   date: '',
-  render: ({ todos, todoTitle, description, date }) =>
+  error: {
+    value: '',
+    // The router keeps this view in memory, so an old error would come back
+    connect: (host) => {
+      host.error = ''
+    },
+  },
+  render: ({ todos, todoTitle, description, date, error }) =>
     html`
       <div class="todos">
         <h1 class="todos-title">My Todos</h1>
+
+        ${store.ready(todos as any) && html`<todo-garden todos="${todos}"></todo-garden>`}
+        ${error && html`<p class="error" role="alert">${error}</p>`}
 
         <div class="todos-grid">
           <div class="card">
@@ -96,7 +120,9 @@ const TodosView = define<TodosView>({
           <div class="list">
             <h2>Todo Items</h2>
 
-            ${store.pending(todos as any) && html`<div class="muted center">Loading todos...</div>`}
+            ${!store.ready(todos as any) &&
+            store.pending(todos as any) &&
+            html`<div class="muted center">Loading todos...</div>`}
             ${store.error(todos as any) &&
             html`<div class="card center"><p class="muted">Could not load todos.</p></div>`}
             ${store.ready(todos as any) &&
@@ -108,8 +134,17 @@ const TodosView = define<TodosView>({
                 `
               : todos.map(
                   (todo) => html`
-                    <div class="card">
+                    <div class="${{ card: true, 'todo-done': todo.done }}">
                       <div class="todo-head">
+                        <button
+                          type="button"
+                          role="checkbox"
+                          class="todo-check"
+                          aria-checked="${todo.done ? 'true' : 'false'}"
+                          aria-label="${`Complete ${todo.title}`}"
+                          data-id="${todo.id}"
+                          onclick="${toggleTodo}"
+                        ></button>
                         <h3>${todo.title}</h3>
                         <button
                           class="button button-danger"
