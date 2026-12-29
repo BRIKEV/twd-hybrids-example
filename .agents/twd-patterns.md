@@ -57,6 +57,8 @@ const screen = await viewScreen("todos-view");
 const title = await screen.findByText("Learn TWD");
 ```
 
+A component inside the view has its own shadow root. Pass its tag too: `viewScreen("todos-view", "todo-garden")`.
+
 ## Navigation
 
 Do not use `twd.visit()`. It replaces `history.state`, where the Hybrids router keeps its stack, so the router throws and stays on the current view. Click the navigation links instead:
