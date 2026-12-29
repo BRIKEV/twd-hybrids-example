@@ -2,7 +2,7 @@
 
 A small todo app built with [Hybrids](https://hybrids.js.org/) web components and tested with [TWD (Test While Developing)](https://twd.dev/). Use it to see what TWD gives you, one step at a time.
 
-![The TWD sidebar runs a test next to the app: flowers bloom as todos are completed, and then all the tests run](docs/twd-sidebar.gif)
+![TWD sidebar running in-browser tests in a Hybrids todo app: flowers bloom as todos are completed, and then all the tests run](docs/twd-sidebar.gif)
 
 Those are real tests, clicking through the real app in the browser. No backend is running: TWD mocks every request.
 
